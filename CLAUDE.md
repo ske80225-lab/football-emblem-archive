@@ -17,6 +17,7 @@
 | `css/style.css` | 全スタイル |
 | `js/master.js` | マスターデータ：`COUNTRIES`（key・日本語名・flagcdn コード）、`COLORS`（hex とカラーゲージ上の位置 `pos`）、`SHAPES`（24×24 シルエット `icon`）、`DIVISIONS`（Div. 1〜4）、`LEAGUES`（国→[1部名, 2部名, 3部名…]）、`lookup()` `shapeIcon()` |
 | `js/data/clubs.js` | `window.CLUBS` 配列。国・部ごとに `/* ---------- イングランド 1部 ---------- */` の見出しで区切る |
+| `js/data/national.js` | 代表チーム（`window.CLUBS.push(...)`。`division: 0`＝National、`fifaRank`、`city` に協会名、`league` に所属連盟） |
 | `js/emblem.js` | `renderEmblem(club)`。画像が読めない／`emblem: null` のときは色と形からダミー SVG を生成。429 対策で1回だけ再読込 |
 | `js/app.js` | 一覧描画・絞り込み・カラーゲージ並び替え・検索パネル開閉・詳細モーダル・ハッシュルーティング |
 | `js/print.js` | 印刷リスト（モーダル）と A4 印刷。`openPrintList(clubs)` で開く |
@@ -79,6 +80,13 @@
   - セルビア1部：今季14クラブ（FotMob でも確認済み）
 - JFL：所属は JFL 公式（https://www.jfl.or.jp/jfl-pc/view/s.php?a=1）で確認。エンブレムは Wikipedia にある5クラブ以外を `images/emblems/<id>.png|svg` に保存（JFL 公式の90px版は画質が低いので全て差し替え済み）。入手元：ラインメール青森＝青森市サイト、ブリオベッカ浦安・市川／ヴィアティン三重／ミネベアミツミFC／クリアソン新宿／ジェイリースFC／横河武蔵野FC（SVG）＝各クラブ公式サイト、Honda FC＝Honda 公式、ヴェルスパ大分＝ユーザー指定の画像、沖縄SV／FCマルヤス岡崎＝TheSportsDB（512px。沖縄SV公式は2026-11時点でメンテナンス中、FotMob にも未収録）。白背景の画像は外周の白だけを透過し、600px 以内に縮小
 - Wikipedia に画像が無い／URL が 404 になったクラブ（41件）は FotMob の 192px ロゴを `images/emblems/<id>.png` に保存して補完（`https://images.fotmob.com/image_resources/logo/teamlogo/<teamId>.png`。チームIDは FotMob の検索で、リーグ名まで照合して特定）
+
+## 代表チーム（2026-12-13 追加・ユーザー指示）
+
+- FIFAランキング男子 **上位100**（2026-11-25 時点、FotMob。1〜50位は ESPN の11月版とも同じ顔ぶれ。51〜100位は 2026-12-13 追加）。League の **National**（`division: 0`）で絞り込める
+- エンブレムは英語版 Wikipedia 記事のバッジ（`tools/nt_fetch.py [開始 終了]` → `_work/nt_parsed*.json`、日本語表記・色・形は `_work/nt_ja*.txt` から生成。Wikipedia の画像取得は 429 が出やすいので間隔を空ける）。トルコ・ポーランド・ハンガリーはユニフォームの国旗・国章型エンブレムをそのまま採用。イスラエル・ベトナム・ベラルーシは記事の画像が国旗・国章だったため協会ロゴに、北アイルランドは記事の画像に市松模様が焼き込まれていたため協会ロゴに差し替え。スイス（ASF/SFV）とニュージーランド（シダの葉＋NEW ZEALAND FOOTBALL）はユーザー指定の協会ロゴを白地透過して `images/emblems/nt-<country>.png` に保存
+- 詳細モーダルは代表だけ「FIFAランキング／協会創設／ホームスタジアム／所属連盟」を表示。主要タイトルは未入力
+- クラブ未収録の国（モロッコ等67か国）は `COUNTRIES` 末尾に「代表チームのみ」として追加済み
 
 ## クラブ・国を追加する手順
 

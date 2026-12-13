@@ -206,4 +206,5 @@ def analyze():
     json.dump(o, open("parsed.json", "w"), ensure_ascii=False, indent=0)
     print("analyzed", sum(1 for x in o if x.get("colors")), "/", len(o))
 
-{"teams": teams, "fetch": fetch, "analyze": analyze}[sys.argv[1]]()
+if __name__ == "__main__":
+    {"teams": teams, "fetch": fetch, "analyze": analyze}[sys.argv[1]]()

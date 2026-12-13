@@ -403,6 +403,12 @@ img { display: block; max-width: 100%; }
   line-height: 1;
   transition: background-color .15s, color .15s;
 }
+/* ALL / Div. 1〜4 / National の6つがスマホ幅でも1行に収まるように */
+.seg { white-space: nowrap; }
+@media (max-width: 480px) {
+  .segmented { padding: 5px 4px; }
+  .seg { min-width: 0; padding: 0 7px; font-size: 11px; }
+}
 .seg[aria-pressed="true"] {
   background: var(--white);
   border-color: var(--white);
@@ -512,6 +518,7 @@ img { display: block; max-width: 100%; }
 .division--2 { background: var(--div2); }
 .division--3 { background: var(--div3); }
 .division--4 { background: var(--div4); color: var(--text); }
+.division--0 { background: #b8862b; }  /* 代表チーム */
 
 
 /* ---------- 詳細モーダル ---------- */

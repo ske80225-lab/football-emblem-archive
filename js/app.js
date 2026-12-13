@@ -143,7 +143,7 @@
   function renderList() {
     const list = currentList();
     el.grid.innerHTML = list.map(cardHTML).join("");
-    el.count.textContent = `${list.length} / ${CLUBS.length} クラブ`;
+    el.count.textContent = `${list.length} / ${CLUBS.length} チーム`;
     el.empty.hidden = list.length > 0;
     syncFilterUI();
   }
@@ -183,7 +183,15 @@
 
   function detailHTML(club) {
     const country = countryOf(club);
-    const info = [
+    const national = club.division === 0;
+    const info = national ? [
+      ["FIFAランキング", club.fifaRank ? `${club.fifaRank}位（2026年11月）` : "—"],
+      ["協会創設", club.founded ? `${club.founded}年` : "—"],
+      ["愛称", club.nickname || "—"],
+      ["ホームスタジアム", club.stadium || "—"],
+      ["所属連盟", leagueName(club)],
+      ["カテゴリー", divisionName(club.division)],
+    ] : [
       ["創設", club.founded ? `${club.founded}年` : "—"],
       ["愛称", club.nickname || "—"],
       ["スタジアム", club.stadium || "—"],
