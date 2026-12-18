@@ -25,6 +25,8 @@
     shape: $("#filterShape"),
     division: $("#filterDivision"),
     teamType: $("#filterTeamType"),
+    countryView: $("#countryView"),
+    countryMap: $("#countryMap"),
     gauge: $("#colorGauge"),
     clear: $("#clearFilters"),
     searchApply: $("#searchApply"),
@@ -81,11 +83,35 @@
     el.gauge.value = GAUGE_DEFAULT;
   }
 
+  /* ---------- Country：タグ／地図の切り替え ---------- */
+  // 地図は初めて開いたときに組み立てる（非表示のままだと大きさが測れない）
+  let countryMap = null;
+  const VIEW_KEY = "emblem.countryView";
+
+  function setCountryView(view) {
+    const isMap = view === "map";
+    el.countryView.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+    el.country.hidden = isMap;
+    el.countryMap.hidden = !isMap;
+    if (isMap && !countryMap) {
+      countryMap = CountryMap.mount(el.countryMap, {
+        isSelected: (key) => state.countries.has(key),
+        onToggle: (key) => {
+          state.countries.has(key) ? state.countries.delete(key) : state.countries.add(key);
+          renderList();
+        },
+      });
+    }
+    countryMap?.sync();
+    try { localStorage.setItem(VIEW_KEY, view); } catch (_) { /* 保存できなくても動く */ }
+  }
+
   function syncFilterUI() {
+    countryMap?.sync();
     document.querySelectorAll("[data-group]").forEach((b) => {
       b.setAttribute("aria-pressed", state[b.dataset.group].has(b.dataset.key));
     });
-    document.querySelectorAll(".seg").forEach((b) => {
+    document.querySelectorAll(".seg[data-seg]").forEach((b) => {
       b.setAttribute("aria-pressed", b.dataset.value === String(state[b.dataset.seg]));
     });
     // 代表チームには Div. が無いので League は選べなくする
@@ -177,6 +203,7 @@
     el.toggle.setAttribute("aria-expanded", "true");
     keepScrollPosition(() => document.body.classList.add("is-search-open"));
     setTimeout(() => el.search.focus({ preventScroll: true }), 50);
+    countryMap?.sync(); // マーカーの大きさは表示幅で決まるので測り直す
   }
 
   function closePanel() {
@@ -304,7 +331,7 @@
         set.has(b.dataset.key) ? set.delete(b.dataset.key) : set.add(b.dataset.key);
         return renderList();
       }
-      const s = e.target.closest(".seg");
+      const s = e.target.closest(".seg[data-seg]");
       if (s) {
         state[s.dataset.seg] = s.dataset.value;
         if (state.teamType === "national") state.division = "all";
@@ -368,6 +395,14 @@
 
   buildFilters();
   bindEvents();
+  el.countryView.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-view]");
+    if (b) setCountryView(b.dataset.view);
+  });
+  let savedView = "tags";
+  try { savedView = localStorage.getItem(VIEW_KEY) || "tags"; } catch (_) { /* 既定はタグ */ }
+  if (savedView === "map") setCountryView("map");
+  window.addEventListener("resize", () => countryMap?.sync());
   renderList();
   route();
 })();

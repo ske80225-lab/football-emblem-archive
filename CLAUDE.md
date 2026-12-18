@@ -20,6 +20,8 @@
 | `js/data/national.js` | 代表チーム（`window.CLUBS.push(...)`。`division: 0`＝National、`fifaRank`、`city` に協会名、`league` に所属連盟） |
 | `js/emblem.js` | `renderEmblem(club)`。画像が読めない／`emblem: null` のときは色と形からダミー SVG を生成。429 対策で1回だけ再読込 |
 | `js/app.js` | 一覧描画・絞り込み・カラーゲージ並び替え・検索パネル開閉・詳細モーダル・ハッシュルーティング |
+| `js/country-map.js` | 検索パネルの世界地図。`CountryMap.mount(要素, { onToggle, isSelected })` → `{ sync() }` |
+| `js/data/worldmap.js` | 世界地図データ `WORLD_MAP`（国境の SVG パス・ラベル位置・地域ボタンの範囲）。`tools/build_worldmap.mjs` で生成 |
 | `js/print.js` | 印刷リスト（モーダル）と A4 印刷。`openPrintList(clubs)` で開く |
 | `tools/` | クラブ追加用スクリプト（下記）。中間ファイルは `tools/_work/`（git 対象外） |
 | `images/ui/` | Figma から書き出した UI アイコン（search / close / plus / shape-circle） |
@@ -52,7 +54,10 @@
 - 右上の search アイコン → 右からパネルが開く。幅1200px以上は一覧に重ねず、パネル幅の分だけ一覧を縮める（列数は幅に応じて変わる、カードも操作可、外側クリックでは閉じない）。1199px以下は一覧の上に重なる
   - Team Name：名前・都市・愛称の部分一致（ひらがな⇔カタカナ・全角半角・中黒を無視）
   - Team Type：ALL / Club / National（Club＝`division` 1〜4、National＝`division: 0`）。National を選ぶと League は ALL に戻り、選べなくなる
-  - Country：`COUNTRIES` から自動生成した国旗付きピル（複数選択＝OR）
+  - Country：**Tag / Map を切り替え**（最後に使った方を localStorage に保存）。どちらで選んでも同じ `state.countries`（複数選択＝OR）
+    - Tag：`COUNTRIES` から自動生成した国旗付きピル
+    - Map：世界地図（Natural Earth 1:50m map units、Natural Earth 図法）。収録国だけ押せて、選択中は黄色。小さい国は丸いマーカーも出る（国が 12px 以上に見えるズームでは消える）。ドラッグで移動、ホイール／ピンチ／±で拡大縮小、World / Europe / Americas / Asia / Africa ボタンで移動。イギリスはイングランド・スコットランド・ウェールズ・北アイルランドに分かれている。北キプロスなど `ISO_A2_EH` が -99 の地域は押せない
+    - 国を追加したら、`COUNTRIES` の `flag` が地図の国コード（ISO 3166-1 alpha-2 の小文字）と合っていれば自動で押せるようになる
   - Color：グラデーションのゲージ。動かすと、つまみ位置に近い色を持つクラブ順に**並び替え**（絞り込みではない）。色の位置は `COLORS[].pos`。「なんとなく合っていればOK」とユーザー指示あり
   - Shape：形のシルエットアイコン（文字ではなくアイコンで、というユーザー指示）
   - League：ALL / Div. 1〜4（`DIVISIONS` の key 1〜4 から自動生成。National はここには出さず Team Type で選ぶ。3部はイングランドと日本、4部は日本の JFL のみ）

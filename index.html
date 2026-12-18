@@ -60,9 +60,16 @@
         </div>
       </div>
 
-      <div class="search-row">
+      <div class="search-row search-row--country">
         <p class="search-row__label">Country</p>
-        <div class="search-row__control pill-list" id="filterCountry"></div>
+        <div class="search-row__control">
+          <div class="segmented country-view" id="countryView" role="group" aria-label="国の選び方">
+            <button type="button" class="seg" data-view="tags" aria-pressed="true">Tag</button>
+            <button type="button" class="seg" data-view="map" aria-pressed="false">Map</button>
+          </div>
+          <div class="pill-list" id="filterCountry"></div>
+        </div>
+        <div class="country-map" id="countryMap" hidden></div>
       </div>
 
       <div class="search-row search-row--center">
@@ -131,6 +138,8 @@
   <script src="js/master.js"></script>
   <script src="js/data/clubs.js"></script>
   <script src="js/data/national.js"></script>
+  <script src="js/data/worldmap.js"></script>
+  <script src="js/country-map.js"></script>
   <script src="js/emblem.js"></script>
   <script src="js/app.js"></script>
   <script src="js/print.js"></script>

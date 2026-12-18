@@ -910,3 +910,106 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .card, .card__plus, .search-panel, .pill, .seg, .shape-btn { transition: none; }
 }
+
+/* ---------- Country：タグ／地図の切り替えと世界地図 ---------- */
+.country-view { margin-bottom: 14px; }
+.search-row--country .pill-list[hidden] { display: none; }
+.country-map {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+}
+.country-map[hidden] { display: none; }
+.country-map__regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.map-region {
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-en);
+  font-size: 12px;
+  line-height: 1;
+}
+.map-region:hover { background: rgba(255, 255, 255, .12); }
+.country-map__stage {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #48535a;
+}
+.country-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 446;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.country-map__svg:active { cursor: grabbing; }
+.map-land path, .map-marker {
+  stroke: #48535a;
+  stroke-width: calc(var(--stroke, .6) * 1px);
+  stroke-linejoin: round;
+}
+.map-other { fill: rgba(255, 255, 255, .14); }
+.map-country {
+  fill: rgba(255, 255, 255, .42);
+  cursor: pointer;
+  transition: fill .12s;
+}
+.map-marker {
+  fill: rgba(255, 255, 255, .55);
+  stroke: #2c3437;
+  cursor: pointer;
+}
+.map-country:hover, .map-marker:hover { fill: rgba(255, 255, 255, .75); }
+.map-country.is-selected, .map-marker.is-selected { fill: #f2c94c; }
+.country-map__zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.country-map__zoom button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 6px;
+  background: rgba(44, 52, 55, .8);
+  color: var(--white);
+  font-size: 16px;
+  line-height: 1;
+}
+.country-map__tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(20, 24, 26, .9);
+  color: var(--white);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.country-map__tip[hidden] { display: none; }
+.country-map__selected {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .85);
+}
+@media (max-width: 700px) {
+  .country-view { margin-bottom: 0; }
+  .search-row--country .pill-list { margin-top: 14px; }
+  .country-map { margin-top: 2px; }
+}
