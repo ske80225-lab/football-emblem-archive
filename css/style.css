@@ -913,19 +913,6 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Country：タグ／地図の切り替えと世界地図（モーダル） ---------- */
 .country-view { margin-bottom: 14px; }
-.search-row--country .pill-list[hidden],
-.country-map-summary[hidden] { display: none; }
-.country-map-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-.country-map-summary__selected {
-  font-size: 12px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, .85);
-}
 
 .map-modal {
   width: calc(100vw - 48px);
@@ -1070,8 +1057,7 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 700px) {
   .country-view { margin-bottom: 0; }
-  .search-row--country .pill-list,
-  .country-map-summary { margin-top: 14px; }
+  .search-row--country .pill-list { margin-top: 14px; }
   .map-modal { width: 100vw; height: 100dvh; border-radius: 0; }
   .map-modal__head { padding: 12px 14px; }
   .country-map { padding: 0 14px 12px; }

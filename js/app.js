@@ -28,8 +28,6 @@
     countryView: $("#countryView"),
     countryMap: $("#countryMap"),
     mapModal: $("#mapModal"),
-    mapSummary: $("#countryMapSummary"),
-    mapSelected: $("#countryMapSelected"),
     gauge: $("#colorGauge"),
     clear: $("#clearFilters"),
     searchApply: $("#searchApply"),
@@ -86,22 +84,17 @@
     el.gauge.value = GAUGE_DEFAULT;
   }
 
-  /* ---------- Country：タグ／地図の切り替え ---------- */
-  // Map を選ぶと世界地図をモーダルで大きく開く。パネルには「地図を開く」と選択中の国を出す
+  /* ---------- Country：タグ／地図 ---------- */
+  // 常にタグを表示。Map を押したときだけ世界地図をモーダルで開き、閉じたら Tag に戻す
   // 地図は初めて開いたときに組み立てる（表示前は大きさが測れない）
   let countryMap = null;
-  const VIEW_KEY = "emblem.countryView";
 
-  function setCountryView(view, { open = true } = {}) {
-    const isMap = view === "map";
+  function setViewButtons(view) {
     el.countryView.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
-    el.country.hidden = isMap;
-    el.mapSummary.hidden = !isMap;
-    if (isMap && open) openMap();
-    try { localStorage.setItem(VIEW_KEY, view); } catch (_) { /* 保存できなくても動く */ }
   }
 
   function openMap() {
+    setViewButtons("map");
     if (!el.mapModal.open) el.mapModal.showModal();
     if (!countryMap) {
       countryMap = CountryMap.mount(el.countryMap, {
@@ -117,10 +110,8 @@
 
   function bindMapModal() {
     el.countryView.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-view]");
-      if (b) setCountryView(b.dataset.view);
+      if (e.target.closest('[data-view="map"]')) openMap();
     });
-    $("#openMap").addEventListener("click", openMap);
     $("#mapDone").addEventListener("click", () => el.mapModal.close());
     $("#mapClear").addEventListener("click", () => {
       state.countries.clear();
@@ -130,19 +121,15 @@
     el.mapModal.addEventListener("click", (e) => {
       if (e.target === el.mapModal) el.mapModal.close();
     });
+    el.mapModal.addEventListener("close", () => setViewButtons("tags"));
     window.addEventListener("resize", () => {
       if (el.mapModal.open) countryMap?.sync();
     });
-
-    let saved = "tags";
-    try { saved = localStorage.getItem(VIEW_KEY) || "tags"; } catch (_) { /* 既定はタグ */ }
-    if (saved === "map") setCountryView("map", { open: false });
   }
+
 
   function syncFilterUI() {
     if (el.mapModal.open) countryMap?.sync();
-    const picked = COUNTRIES.filter((c) => state.countries.has(c.key)).map((c) => c.name);
-    el.mapSelected.textContent = picked.length ? `選択中：${picked.join("、")}` : "国が選ばれていません";
     document.querySelectorAll("[data-group]").forEach((b) => {
       b.setAttribute("aria-pressed", state[b.dataset.group].has(b.dataset.key));
     });
@@ -412,7 +399,7 @@
     el.panelClose.addEventListener("click", closePanel);
     el.overlay.addEventListener("click", closePanel);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !el.modal.open && !el.printModal.open) closePanel();
+      if (e.key === "Escape" && !el.modal.open && !el.printModal.open && !el.mapModal.open) closePanel();
     });
 
     // 閉じるボタン・背景クリック・Esc
