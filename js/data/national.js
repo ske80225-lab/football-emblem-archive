@@ -148,7 +148,7 @@ window.CLUBS.push(
     city: "セネガルサッカー連盟", founded: 1960, nickname: "テランガのライオン",
     stadium: "ディアムニアディオ・オリンピック・スタジアム", capacity: null, league: "CAF（アフリカ）",
     colors: ["green", "yellow", "red"], shapes: ["circle", "animal"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/c/c0/Crest_of_the_Senegal_national_football_team.png",
+    emblem: "images/emblems/nt-senegal.png",
     titles: [],
   },
   {
@@ -284,7 +284,7 @@ window.CLUBS.push(
     city: "ロシアサッカー連合", founded: 1912, nickname: "スボルナヤ（代表）",
     stadium: "各地", capacity: null, league: "UEFA（ヨーロッパ）",
     colors: ["orange", "blue", "red"], shapes: ["animal"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Crest_of_the_Russia_national_football_team.png",
+    emblem: "images/emblems/nt-russia.png",
     titles: [],
   },
   {
@@ -316,7 +316,7 @@ window.CLUBS.push(
     city: "コンゴ民主共和国サッカー連盟", founded: 1919, nickname: "レオパール（ヒョウ）",
     stadium: "スタッド・デ・マルティール", capacity: null, league: "CAF（アフリカ）",
     colors: ["yellow", "blue", "red"], shapes: ["shield", "animal"], motif: null,
-    emblem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Crest_of_the_DR_Congo_national_football_team.png/500px-Crest_of_the_DR_Congo_national_football_team.png",
+    emblem: "images/emblems/nt-drcongo.png",
     titles: [],
   },
   {
@@ -348,7 +348,7 @@ window.CLUBS.push(
     city: "マリサッカー連盟", founded: 1960, nickname: "レ・ゼーグル（鷲）",
     stadium: "スタッド・デュ・26・マルス", capacity: null, league: "CAF（アフリカ）",
     colors: ["yellow", "green", "red"], shapes: ["shield", "animal"], motif: null,
-    emblem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Crest_of_the_Mali_national_football_team.png/500px-Crest_of_the_Mali_national_football_team.png",
+    emblem: "images/emblems/nt-mali.png",
     titles: [],
   },
   {
@@ -476,7 +476,7 @@ window.CLUBS.push(
     city: "ブルキナファソサッカー連盟", founded: 1959, nickname: "レ・ゼタロン（種馬）",
     stadium: "スタッド・デュ・4・ウ", capacity: null, league: "CAF（アフリカ）",
     colors: ["black", "white"], shapes: ["animal", "letter"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/9/9b/Crest_of_the_Burkina_Faso_national_football_team.png",
+    emblem: "images/emblems/nt-burkinafaso.png",
     titles: [],
   },
   {
@@ -492,7 +492,7 @@ window.CLUBS.push(
     city: "カタールサッカー協会", founded: 1960, nickname: "アル・アンナービー（えび茶）",
     stadium: "各地", capacity: null, league: "AFC（アジア）",
     colors: ["red", "white"], shapes: ["circle", "letter"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/d/d8/Crest_of_the_Qatar_national_football_team.jpg",
+    emblem: "images/emblems/nt-qatar.png",
     titles: [],
   },
   {
@@ -572,7 +572,7 @@ window.CLUBS.push(
     city: "カーボベルデサッカー連盟", founded: 1982, nickname: "青いサメ",
     stadium: "エスタディオ・ナシオナル・デ・カボベルデ", capacity: null, league: "CAF（アフリカ）",
     colors: ["blue", "white", "red"], shapes: ["shield", "animal"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/f/f4/Crest_of_the_Cape_Verde_national_football_team.png",
+    emblem: "images/emblems/nt-capeverde.png",
     titles: [],
   },
   {
@@ -588,7 +588,7 @@ window.CLUBS.push(
     city: "北マケドニアサッカー連盟", founded: 1949, nickname: "レッド・ライオンズ",
     stadium: "トドル・プロエスキ・ナショナル・アリーナ", capacity: null, league: "UEFA（ヨーロッパ）",
     colors: ["red", "orange", "white"], shapes: ["shield", "letter"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/6/60/Crest_of_the_North_Macedonia_national_football_team.jpg",
+    emblem: "images/emblems/nt-northmacedonia.png",
     titles: [],
   },
   {
@@ -620,7 +620,7 @@ window.CLUBS.push(
     city: "モンテネグロサッカー協会", founded: 1931, nickname: "勇敢な鷹",
     stadium: "ポドゴリツァ・シティ・スタジアム", capacity: null, league: "UEFA（ヨーロッパ）",
     colors: ["red", "yellow"], shapes: ["shield"], motif: null,
-    emblem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Crest_of_the_Montenegro_national_football_team.png/500px-Crest_of_the_Montenegro_national_football_team.png",
+    emblem: "images/emblems/nt-montenegro.png",
     titles: [],
   },
   {
@@ -636,7 +636,7 @@ window.CLUBS.push(
     city: "ボリビアサッカー連盟", founded: 1925, nickname: "ラ・ベルデ（緑）",
     stadium: "エスタディオ・ムニシパル・デ・エル・アルト", capacity: null, league: "CONMEBOL（南米）",
     colors: ["black", "red", "yellow", "green"], shapes: ["animal", "letter"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Crest_of_the_Bolivia_national_football_team.png",
+    emblem: "images/emblems/nt-bolivia.png",
     titles: [],
   },
   {
@@ -660,7 +660,7 @@ window.CLUBS.push(
     city: "オマーンサッカー協会", founded: 1978, nickname: "アル・アフマル（赤）",
     stadium: "スルタン・カブース・スポーツコンプレックス", capacity: null, league: "AFC（アジア）",
     colors: ["red", "white", "green"], shapes: ["circle"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/a/a6/Crest_of_the_Oman_national_football_team.jpg",
+    emblem: "images/emblems/nt-oman.png",
     titles: [],
   },
   {
@@ -668,7 +668,7 @@ window.CLUBS.push(
     city: "アンゴラサッカー連盟", founded: 1979, nickname: "パランカス・ネグラス（セーブルアンテロープ）",
     stadium: "エスタディオ・11・デ・ノヴェンブロ", capacity: null, league: "CAF（アフリカ）",
     colors: ["yellow", "red", "black"], shapes: ["shield", "letter"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/a/ab/Crest_of_the_Angola_national_football_team.jpg",
+    emblem: "images/emblems/nt-angola.png",
     titles: [],
   },
   {
@@ -684,7 +684,7 @@ window.CLUBS.push(
     city: "ベナンサッカー連盟", founded: 1960, nickname: "レ・ゲパール（チーター）",
     stadium: "スタッド・ドゥ・ラミティエ", capacity: null, league: "CAF（アフリカ）",
     colors: ["green", "yellow", "red"], shapes: ["shield", "letter"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/2/23/Crest_of_the_Benin_national_football_team.jpg",
+    emblem: "images/emblems/nt-benin.png",
     titles: [],
   },
   {
@@ -692,7 +692,7 @@ window.CLUBS.push(
     city: "ハイチサッカー連盟", founded: 1904, nickname: "レ・グルナディエ（擲弾兵）",
     stadium: "スタッド・シルヴィオ・カトール", capacity: null, league: "CONCACAF（北中米カリブ海）",
     colors: ["blue", "red", "yellow"], shapes: ["circle"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/6/66/Crest_of_the_Haiti_national_football_team.jpg",
+    emblem: "images/emblems/nt-haiti.png",
     titles: [],
   },
   {
@@ -700,7 +700,7 @@ window.CLUBS.push(
     city: "ガボンサッカー連盟", founded: 1962, nickname: "レ・パンテール（豹）",
     stadium: "スタッド・ダンゴンジェ", capacity: null, league: "CAF（アフリカ）",
     colors: ["green", "blue", "yellow", "black"], shapes: ["shield", "animal"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Crest_of_the_Gabon_national_football_team.jpg",
+    emblem: "images/emblems/nt-gabon.png",
     titles: [],
   },
   {
@@ -708,7 +708,7 @@ window.CLUBS.push(
     city: "シリアサッカー協会", founded: 1936, nickname: "カシオン山の鷲",
     stadium: "各地", capacity: null, league: "AFC（アジア）",
     colors: ["black", "white", "green"], shapes: ["shield", "animal"], motif: null,
-    emblem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Crest_of_the_Syria_national_football_team.png/500px-Crest_of_the_Syria_national_football_team.png",
+    emblem: "images/emblems/nt-syria.png",
     titles: [],
   },
   {
@@ -732,7 +732,7 @@ window.CLUBS.push(
     city: "ザンビアサッカー協会", founded: 1929, nickname: "チポロポロ（銅の弾丸）",
     stadium: "リーヴァイ・ムワナワサ・スタジアム", capacity: null, league: "CAF（アフリカ）",
     colors: ["orange", "green", "red"], shapes: ["circle", "animal"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Crest_of_the_Zambia_national_football_team.jpg",
+    emblem: "images/emblems/nt-zambia.png",
     titles: [],
   },
   {
@@ -788,7 +788,7 @@ window.CLUBS.push(
     city: "モザンビークサッカー連盟", founded: 1975, nickname: "オス・マンバス",
     stadium: "エスタディオ・ド・ジンペト", capacity: null, league: "CAF（アフリカ）",
     colors: ["green", "yellow", "red"], shapes: ["circle"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/3/39/Crest_of_the_Mozambique_national_football_team.png",
+    emblem: "images/emblems/nt-mozambique.png",
     titles: [],
   },
   {
@@ -804,7 +804,7 @@ window.CLUBS.push(
     city: "タジキスタンサッカー連盟", founded: 1936, nickname: "ペルシャのライオン",
     stadium: "中央共和国スタジアム", capacity: null, league: "AFC（アジア）",
     colors: ["red", "yellow", "green", "white"], shapes: ["circle"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Crest_of_the_Tajikistan_national_football_team.png",
+    emblem: "images/emblems/nt-tajikistan.png",
     titles: [],
   },
 );

@@ -403,12 +403,13 @@ img { display: block; max-width: 100%; }
   line-height: 1;
   transition: background-color .15s, color .15s;
 }
-/* ALL / Div. 1〜4 / National の6つがスマホ幅でも1行に収まるように */
+/* ALL / Div. 1〜4 の5つがスマホ幅でも1行に収まるように */
 .seg { white-space: nowrap; }
 @media (max-width: 480px) {
   .segmented { padding: 5px 4px; }
   .seg { min-width: 0; padding: 0 7px; font-size: 11px; }
 }
+.seg:disabled { opacity: .35; cursor: default; }
 .seg[aria-pressed="true"] {
   background: var(--white);
   border-color: var(--white);

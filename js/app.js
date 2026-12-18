@@ -11,6 +11,7 @@
     countries: new Set(),
     shapes: new Set(),
     division: "all",
+    teamType: "all", // all / club / national
     query: "",
     colorPos: null, // null＝並び替えなし。数値ならゲージ位置に近い色順
   };
@@ -23,6 +24,7 @@
     country: $("#filterCountry"),
     shape: $("#filterShape"),
     division: $("#filterDivision"),
+    teamType: $("#filterTeamType"),
     gauge: $("#colorGauge"),
     clear: $("#clearFilters"),
     searchApply: $("#searchApply"),
@@ -67,9 +69,14 @@
         ${shapeIcon(sh)}
       </button>`).join("");
 
-    el.division.innerHTML = [{ key: "all", name: "ALL" }, ...DIVISIONS]
-      .map((d) => `<button type="button" class="seg" data-division="${d.key}" aria-pressed="${d.key === "all"}">${d.name}</button>`)
+    const segs = (field, items) => items
+      .map((d) => `<button type="button" class="seg" data-seg="${field}" data-value="${d.key}" aria-pressed="${d.key === "all"}">${d.name}</button>`)
       .join("");
+    // 代表（division 0）は Team Type で選ぶので、League はクラブの Div. だけ
+    el.division.innerHTML = segs("division", [{ key: "all", name: "ALL" }, ...DIVISIONS.filter((d) => d.key > 0)]);
+    el.teamType.innerHTML = segs("teamType", [
+      { key: "all", name: "ALL" }, { key: "club", name: "Club" }, { key: "national", name: "National" },
+    ]);
 
     el.gauge.value = GAUGE_DEFAULT;
   }
@@ -79,11 +86,13 @@
       b.setAttribute("aria-pressed", state[b.dataset.group].has(b.dataset.key));
     });
     document.querySelectorAll(".seg").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.dataset.division) === String(state.division));
+      b.setAttribute("aria-pressed", b.dataset.value === String(state[b.dataset.seg]));
     });
+    // 代表チームには Div. が無いので League は選べなくする
+    el.division.querySelectorAll(".seg").forEach((b) => { b.disabled = state.teamType === "national"; });
     const active =
       state.countries.size + state.shapes.size +
-      (state.division !== "all" ? 1 : 0) + (state.query ? 1 : 0) + (state.colorPos !== null ? 1 : 0);
+      (state.division !== "all" ? 1 : 0) + (state.teamType !== "all" ? 1 : 0) + (state.query ? 1 : 0) + (state.colorPos !== null ? 1 : 0);
     el.clear.disabled = active === 0;
   }
 
@@ -92,6 +101,8 @@
   function matches(club) {
     if (state.countries.size && !state.countries.has(club.country)) return false;
     if (state.shapes.size && !club.shapes.some((s) => state.shapes.has(s))) return false;
+    if (state.teamType === "club" && club.division === 0) return false;
+    if (state.teamType === "national" && club.division !== 0) return false;
     if (state.division !== "all" && club.division !== Number(state.division)) return false;
     if (state.query && !normalize(`${club.name}${club.city}${club.nickname || ""}`).includes(state.query)) return false;
     return true;
@@ -295,7 +306,8 @@
       }
       const s = e.target.closest(".seg");
       if (s) {
-        state.division = s.dataset.division;
+        state[s.dataset.seg] = s.dataset.value;
+        if (state.teamType === "national") state.division = "all";
         return renderList();
       }
     });
@@ -314,6 +326,7 @@
       state.countries.clear();
       state.shapes.clear();
       state.division = "all";
+      state.teamType = "all";
       state.query = "";
       state.colorPos = null;
       el.search.value = "";

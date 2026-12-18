@@ -145,7 +145,7 @@ window.CLUBS = [
     city: "ニューカッスル・アポン・タイン", founded: 1893, nickname: "マグパイズ",
     stadium: "セント・ジェームズ・パーク", capacity: 52729,
     colors: ["other", "blue", "black", "orange"], shapes: ["animal"], motif: null,
-    emblem: "https://thumb.wikimedia.org/wikipedia/en/thumb/5/56/Newcastle_United_Logo.svg/500px-Newcastle_United_Logo.svg.png",
+    emblem: "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Newcastle_United_FC_2026_crest.svg/500px-Newcastle_United_FC_2026_crest.svg.png",
     titles: [],
   },
   {
@@ -1725,7 +1725,7 @@ window.CLUBS = [
     city: "モンペリエ", founded: 1919, nickname: "ラ・パイヤード",
     stadium: "スタッド・ドゥ・ラ・モッソン", capacity: 33556,
     colors: ["white", "blue", "orange", "other"], shapes: ["circle"], motif: null,
-    emblem: "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a8/Montpellier_HSC_logo.svg/500px-Montpellier_HSC_logo.svg.png",
+    emblem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Montpellier_HSC_logo.svg/500px-Montpellier_HSC_logo.svg.png",
     titles: [],
   },
   {
@@ -6691,7 +6691,7 @@ window.CLUBS = [
     city: "スチャヴァ", founded: 1932, nickname: "北の騎士",
     stadium: "スタディオヌル・アレニ", capacity: 12500,
     colors: ["blue", "white", "other", "black"], shapes: ["circle"], motif: null,
-    emblem: "https://upload.wikimedia.org/wikipedia/en/8/8c/CSM_Cetatea_Suceava.png",
+    emblem: "https://upload.wikimedia.org/wikipedia/commons/3/34/CSM_Cetatea_1932_Suceava.png",
     titles: [],
   },
   {
@@ -7477,7 +7477,7 @@ window.CLUBS = [
     city: "アトランタ", founded: 2014, nickname: "ファイブ・ストライプス",
     stadium: "メルセデス・ベンツ・スタジアム", capacity: 42500,
     colors: ["black", "yellow", "red", "other"], shapes: ["circle"], motif: null,
-    emblem: "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bb/Atlanta_MLS.svg/500px-Atlanta_MLS.svg.png",
+    emblem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Atlanta_MLS.svg/500px-Atlanta_MLS.svg.png",
     titles: [],
   },
   {
@@ -7867,7 +7867,7 @@ window.CLUBS = [
     city: "クリチバ", founded: 1924, nickname: "フラカン（ハリケーン）",
     stadium: "アレナ・ダ・バイシャーダ", capacity: 42372,
     colors: ["black", "red"], shapes: ["letter"], motif: null,
-    emblem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Athletico_Paranaense_%28Logo_2019%29.svg/500px-Athletico_Paranaense_%28Logo_2019%29.svg.png",
+    emblem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Club_Athletico_Paranaense_logo.svg/500px-Club_Athletico_Paranaense_logo.svg.png",
     titles: [],
   },
   {
