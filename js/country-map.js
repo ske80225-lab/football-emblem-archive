@@ -3,7 +3,8 @@
    ・WORLD_MAP（js/data/worldmap.js）の国境を SVG で描く
    ・COUNTRIES にある国だけ押せる。小さい国は丸いマーカーも出す
    ・ドラッグで移動、ホイール／ピンチ／±ボタンで拡大縮小、地域ボタンで移動
-   使い方：CountryMap.mount(要素, { onToggle(key), isSelected(key) }) → { sync() }
+   ・表示範囲の縦横比は SVG の実際の大きさに合わせる（モーダルの形に追従）
+   使い方：CountryMap.mount(要素, { onToggle(key), isSelected(key) }) → { sync(), showRegion(key) }
    ========================================================== */
 (function () {
   const NS = "http://www.w3.org/2000/svg";
@@ -87,31 +88,39 @@
       });
     }
 
+    // 表示枠の 縦÷横。まだ大きさが無いときは地図そのものの比率
+    const aspect = () => (svg.clientWidth && svg.clientHeight ? svg.clientHeight / svg.clientWidth : full.h / full.w);
+
+    // 幅は「世界全体」〜「最大ズーム」の間。地図より枠が大きい向きは中央に寄せる
     function clamp(v) {
       const w = Math.min(full.w, Math.max(MIN_W, v.w));
-      const h = w * (full.h / full.w);
-      return {
-        w, h,
-        x: Math.min(full.w - w, Math.max(0, v.x)),
-        y: Math.min(full.h - h, Math.max(0, v.y)),
-      };
+      const h = w * aspect();
+      const fit = (pos, size, max) => (size >= max ? (max - size) / 2 : Math.min(max - size, Math.max(0, pos)));
+      return { w, h, x: fit(v.x, w, full.w), y: fit(v.y, h, full.h) };
     }
 
     // 地図座標 (cx, cy) を中心に factor 倍ズーム（>1 で拡大）
     function zoomAt(factor, cx, cy) {
       const w = vb.w / factor;
-      const h = w * (full.h / full.w);
-      vb = clamp({ w, h, x: cx - (cx - vb.x) / factor, y: cy - (cy - vb.y) / factor });
+      vb = clamp({ w, x: cx - (cx - vb.x) / factor, y: cy - (cy - vb.y) / factor });
+      apply();
+    }
+
+    // 地図座標の範囲 [x, y, w, h] が全部入るように表示
+    function fitBox([x, y, w, h]) {
+      const W = Math.max(w, h / aspect()) * 1.08; // 端が切れないよう少し余白
+      vb = clamp({ w: W, x: x + w / 2 - W / 2, y: y + h / 2 - (W * aspect()) / 2 });
       apply();
     }
 
     function showRegion(key) {
-      if (key === "world") { vb = { ...full }; return apply(); }
-      const [x, y, w, h] = M.regions[key];
-      const aspect = full.w / full.h;
-      // 範囲が全部入るように、縦横比を合わせて広げる
-      const W = Math.max(w, h * aspect), H = W / aspect;
-      vb = clamp({ x: x + w / 2 - W / 2, y: y + h / 2 - H / 2, w: W, h: H });
+      fitBox(key === "world" ? [0, 0, full.w, full.h] : M.regions[key]);
+    }
+
+    // 枠の大きさが変わったら、中心を保ったまま比率だけ合わせ直す
+    function refit() {
+      const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
+      vb = clamp({ w: vb.w, x: cx - vb.w / 2, y: cy - (vb.w * aspect()) / 2 });
       apply();
     }
 
@@ -169,7 +178,7 @@
         moved = true;
         tip.hidden = true;
         const k = start.vb.w / svg.getBoundingClientRect().width;
-        vb = clamp({ ...start.vb, x: start.vb.x - dx * k, y: start.vb.y - dy * k });
+        vb = clamp({ w: start.vb.w, x: start.vb.x - dx * k, y: start.vb.y - dy * k });
         apply();
       }
     });
@@ -209,11 +218,13 @@
       });
       const names = COUNTRIES.filter((c) => isSelected(c.key)).map((c) => c.name);
       selectedLine.textContent = names.length ? `選択中：${names.join("、")}` : "国をタップして選択（複数可）";
-      apply();
+      refit();
     }
 
     tip.hidden = true;
-    return { sync };
+    // 縦長の画面（スマホ）では世界全体だと小さすぎるので、最初はヨーロッパを出す
+    if (aspect() > 1) showRegion("europe");
+    return { sync, showRegion };
   }
 
   window.CountryMap = { mount };

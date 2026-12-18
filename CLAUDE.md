@@ -56,7 +56,8 @@
   - Team Type：ALL / Club / National（Club＝`division` 1〜4、National＝`division: 0`）。National を選ぶと League は ALL に戻り、選べなくなる
   - Country：**Tag / Map を切り替え**（最後に使った方を localStorage に保存）。どちらで選んでも同じ `state.countries`（複数選択＝OR）
     - Tag：`COUNTRIES` から自動生成した国旗付きピル
-    - Map：世界地図（Natural Earth 1:50m map units、Natural Earth 図法）。収録国だけ押せて、選択中は黄色。小さい国は丸いマーカーも出る（国が 12px 以上に見えるズームでは消える）。ドラッグで移動、ホイール／ピンチ／±で拡大縮小、World / Europe / Americas / Asia / Africa ボタンで移動。イギリスはイングランド・スコットランド・ウェールズ・北アイルランドに分かれている。北キプロスなど `ISO_A2_EH` が -99 の地域は押せない
+    - Map：選ぶと世界地図を**モーダル（`#mapModal`）で画面いっぱいに**開く。パネルには「地図を開く」ボタンと選択中の国名だけを出す。モーダルの Clear は国の選択だけ解除、Done／背景クリック／Esc で閉じる。地図の表示範囲は枠の縦横比に合わせ、縦長の画面（スマホ）で最初に開いたときは Europe を表示
+    - 地図の中身：Natural Earth 1:50m map units、Natural Earth 図法。収録国だけ押せて、選択中は黄色。小さい国は丸いマーカーも出る（国が 12px 以上に見えるズームでは消える）。ドラッグで移動、ホイール／ピンチ／±で拡大縮小、World / Europe / Americas / Asia / Africa ボタンで移動。イギリスはイングランド・スコットランド・ウェールズ・北アイルランドに分かれている。北キプロスなど `ISO_A2_EH` が -99 の地域は押せない
     - 国を追加したら、`COUNTRIES` の `flag` が地図の国コード（ISO 3166-1 alpha-2 の小文字）と合っていれば自動で押せるようになる
   - Color：グラデーションのゲージ。動かすと、つまみ位置に近い色を持つクラブ順に**並び替え**（絞り込みではない）。色の位置は `COLORS[].pos`。「なんとなく合っていればOK」とユーザー指示あり
   - Shape：形のシルエットアイコン（文字ではなくアイコンで、というユーザー指示）

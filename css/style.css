@@ -911,14 +911,71 @@ img { display: block; max-width: 100%; }
   .card, .card__plus, .search-panel, .pill, .seg, .shape-btn { transition: none; }
 }
 
-/* ---------- Country：タグ／地図の切り替えと世界地図 ---------- */
+/* ---------- Country：タグ／地図の切り替えと世界地図（モーダル） ---------- */
 .country-view { margin-bottom: 14px; }
-.search-row--country .pill-list[hidden] { display: none; }
-.country-map {
-  grid-column: 1 / -1;
-  margin-top: 14px;
+.search-row--country .pill-list[hidden],
+.country-map-summary[hidden] { display: none; }
+.country-map-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
-.country-map[hidden] { display: none; }
+.country-map-summary__selected {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .85);
+}
+
+.map-modal {
+  width: calc(100vw - 48px);
+  max-width: none;
+  height: calc(100dvh - 48px);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel-bg);
+  color: var(--white);
+  overflow: hidden;
+}
+.map-modal[open] { display: flex; flex-direction: column; }
+.map-modal::backdrop { background: rgba(20, 20, 20, .6); }
+.map-modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+}
+.map-modal__title {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.map-modal__actions { display: flex; gap: 8px; }
+.map-modal__btn {
+  height: 34px;
+  padding: 0 18px;
+  border: 1px solid var(--white);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-en);
+  font-size: 13px;
+}
+.map-modal__btn:hover { background: rgba(255, 255, 255, .12); }
+.map-modal__btn--primary { background: var(--white); color: var(--panel-bg); }
+.map-modal__btn--primary:hover { background: #e6e6e6; }
+
+.country-map {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px 16px;
+}
 .country-map__regions {
   display: flex;
   flex-wrap: wrap;
@@ -938,15 +995,18 @@ img { display: block; max-width: 100%; }
 .map-region:hover { background: rgba(255, 255, 255, .12); }
 .country-map__stage {
   position: relative;
+  flex: 1;
+  min-height: 0;
   border-radius: 8px;
   overflow: hidden;
   background: #48535a;
 }
 .country-map__svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1000 / 446;
+  height: 100%;
   touch-action: none;
   cursor: grab;
   user-select: none;
@@ -973,21 +1033,21 @@ img { display: block; max-width: 100%; }
 .map-country.is-selected, .map-marker.is-selected { fill: #f2c94c; }
 .country-map__zoom {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
+  right: 10px;
+  bottom: 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 .country-map__zoom button {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, .6);
-  border-radius: 6px;
-  background: rgba(44, 52, 55, .8);
+  border-radius: 8px;
+  background: rgba(44, 52, 55, .85);
   color: var(--white);
-  font-size: 16px;
+  font-size: 20px;
   line-height: 1;
 }
 .country-map__tip {
@@ -997,19 +1057,23 @@ img { display: block; max-width: 100%; }
   border-radius: 4px;
   background: rgba(20, 24, 26, .9);
   color: var(--white);
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
   pointer-events: none;
 }
 .country-map__tip[hidden] { display: none; }
 .country-map__selected {
-  margin-top: 8px;
-  font-size: 12px;
+  margin-top: 10px;
+  font-size: 13px;
   line-height: 1.6;
   color: rgba(255, 255, 255, .85);
 }
 @media (max-width: 700px) {
   .country-view { margin-bottom: 0; }
-  .search-row--country .pill-list { margin-top: 14px; }
-  .country-map { margin-top: 2px; }
+  .search-row--country .pill-list,
+  .country-map-summary { margin-top: 14px; }
+  .map-modal { width: 100vw; height: 100dvh; border-radius: 0; }
+  .map-modal__head { padding: 12px 14px; }
+  .country-map { padding: 0 14px 12px; }
+  .country-map__selected { max-height: 4.8em; overflow-y: auto; }
 }

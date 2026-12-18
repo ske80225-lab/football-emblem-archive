@@ -69,7 +69,10 @@
           </div>
           <div class="pill-list" id="filterCountry"></div>
         </div>
-        <div class="country-map" id="countryMap" hidden></div>
+        <div class="country-map-summary" id="countryMapSummary" hidden>
+          <button type="button" class="pill" id="openMap">地図を開く</button>
+          <p class="country-map-summary__selected" id="countryMapSelected"></p>
+        </div>
       </div>
 
       <div class="search-row search-row--center">
@@ -103,6 +106,18 @@
       </div>
     </div>
   </aside>
+
+  <!-- Country：世界地図から選ぶ -->
+  <dialog class="map-modal" id="mapModal" aria-labelledby="mapTitle">
+    <div class="map-modal__head">
+      <h2 class="map-modal__title" id="mapTitle">Country</h2>
+      <div class="map-modal__actions">
+        <button type="button" class="map-modal__btn" id="mapClear">Clear</button>
+        <button type="button" class="map-modal__btn map-modal__btn--primary" id="mapDone">Done</button>
+      </div>
+    </div>
+    <div class="country-map" id="countryMap"></div>
+  </dialog>
 
   <!-- 印刷リスト -->
   <dialog class="print-modal" id="printModal" aria-labelledby="printTitle">
