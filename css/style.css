@@ -998,6 +998,8 @@ img { display: block; max-width: 100%; }
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
+  transform-origin: 0 0;     /* 操作中は JS が transform で動かす */
+  will-change: transform;
 }
 .country-map__svg:active { cursor: grabbing; }
 .map-land path, .map-marker {

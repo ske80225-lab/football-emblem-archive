@@ -4,11 +4,13 @@
    ・COUNTRIES にある国だけ押せる。小さい国は丸いマーカーも出す
    ・ドラッグで移動、ホイール／ピンチ／±ボタンで拡大縮小、地域ボタンで移動
    ・表示範囲の縦横比は SVG の実際の大きさに合わせる（モーダルの形に追従）
+   ・ドラッグ／ピンチ中は viewBox を変えず SVG を CSS transform で動かし（GPU で滑らか）、
+     指を離したとき・止めたときに viewBox へ確定して描き直す
    使い方：CountryMap.mount(要素, { onToggle(key), isSelected(key) }) → { sync(), showRegion(key) }
    ========================================================== */
 (function () {
   const NS = "http://www.w3.org/2000/svg";
-  const MIN_W = 40;          // 最大ズーム時の表示幅（地図座標）
+  const MIN_W = 16;          // 最大ズーム時の表示幅（地図座標。世界全体の約60倍。これ以上は国境データが粗く見える）
   const MARKER_PX = 12;      // この大きさ(px)より小さく見える国はマーカーも出す
   const REGIONS = [
     { key: "world", name: "World" },
@@ -22,7 +24,9 @@
     const M = window.WORLD_MAP;
     const byFlag = new Map(COUNTRIES.map((c) => [c.flag, c]));
     const full = { x: 0, y: 0, w: M.w, h: M.h };
-    let vb = { ...full };
+    let vb = { ...full };      // 見せたい表示範囲
+    let drawn = { ...full };   // 実際に viewBox に入っている範囲
+    let gesturing = false, frame = 0, idleTimer = 0;
 
     root.innerHTML = `
       <div class="country-map__regions" role="group" aria-label="地域">
@@ -75,10 +79,15 @@
 
     /* ---------- 表示範囲 ---------- */
 
+    const stage = svg.parentNode;
     const pxPerUnit = () => (svg.clientWidth || M.w) / vb.w;
 
-    function apply() {
+    // viewBox を確定して描き直す（重いので操作中は呼ばない）
+    function commit() {
+      cancelAnimationFrame(frame); frame = 0;
       svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+      svg.style.transform = "";
+      drawn = { ...vb };
       const unit = 1 / pxPerUnit();
       svg.style.setProperty("--stroke", unit * 0.6);
       // マーカーは画面上で一定の大きさ。実際の国が十分大きく見えるときは消す
@@ -86,6 +95,28 @@
         const big = c.dataset.size * pxPerUnit() >= MARKER_PX;
         c.setAttribute("r", big ? 0 : unit * 5);
       });
+    }
+
+    // 操作中：描いてある範囲(drawn)から見たい範囲(vb)への差を transform で見せる（1フレーム1回）
+    function preview() {
+      frame = 0;
+      const P = pxPerUnit();
+      const sc = drawn.w / vb.w;
+      svg.style.transform = `translate(${(drawn.x - vb.x) * P}px, ${(drawn.y - vb.y) * P}px) scale(${sc})`;
+    }
+
+    function apply() {
+      if (!gesturing) return commit();
+      if (!frame) frame = requestAnimationFrame(preview);
+      // 動きが止まったら途中でも確定して、ぼやけ・端の空白を描き直す
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => { if (gesturing) commit(); }, 160);
+    }
+
+    function endGesture() {
+      gesturing = false;
+      clearTimeout(idleTimer);
+      commit();
     }
 
     // 表示枠の 縦÷横。まだ大きさが無いときは地図そのものの比率
@@ -125,7 +156,7 @@
     }
 
     const toMap = (clientX, clientY) => {
-      const r = svg.getBoundingClientRect();
+      const r = stage.getBoundingClientRect();
       return [vb.x + (clientX - r.left) / r.width * vb.w, vb.y + (clientY - r.top) / r.height * vb.h];
     };
 
@@ -141,21 +172,33 @@
     svg.addEventListener("wheel", (e) => {
       e.preventDefault();
       const [cx, cy] = toMap(e.clientX, e.clientY);
+      gesturing = true;
       zoomAt(Math.exp(-e.deltaY * 0.002), cx, cy);
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(endGesture, 160);
     }, { passive: false });
 
-    // ドラッグで移動・2本指でピンチ。動かした後のクリックは国の選択にしない
+    // ドラッグで移動・2本指でピンチ（指の中点も一緒に動かせる）。動かした後のクリックは国の選択にしない
     const pointers = new Map();
     let moved = false, start = null, pinch = null;
+
+    // 残っている1本の指から、改めてドラッグを始める（ピンチ後に1本離したとき地図が跳ばないように）
+    const restartDrag = () => {
+      const [p] = [...pointers.values()];
+      start = { x: p[0], y: p[1], vb: { ...vb } };
+    };
 
     svg.addEventListener("pointerdown", (e) => {
       pointers.set(e.pointerId, [e.clientX, e.clientY]);
       svg.setPointerCapture(e.pointerId);
-      if (pointers.size === 1) { moved = false; start = { x: e.clientX, y: e.clientY, vb: { ...vb } }; }
+      gesturing = true;
+      if (pointers.size === 1) { moved = false; restartDrag(); }
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()];
-        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), w: vb.w };
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, w: vb.w, at: toMap(mx, my) };
         moved = true;
+        tip.hidden = true;
       }
     });
     svg.addEventListener("pointermove", (e) => {
@@ -164,12 +207,15 @@
         return;
       }
       pointers.set(e.pointerId, [e.clientX, e.clientY]);
+      const r = stage.getBoundingClientRect();
       if (pointers.size === 2 && pinch) {
         const [a, b] = [...pointers.values()];
         const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-        const [cx, cy] = toMap((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
-        // 指の間隔の比で、ピンチ開始時の幅から目標の幅を決める
-        zoomAt(vb.w / (pinch.w * pinch.d / d), cx, cy);
+        const fx = ((a[0] + b[0]) / 2 - r.left) / r.width, fy = ((a[1] + b[1]) / 2 - r.top) / r.height;
+        // 指の間隔の比で幅を決め、ピンチ開始時に指の間にあった地点を今の指の中点に置く
+        const w = Math.min(full.w, Math.max(MIN_W, pinch.w * pinch.d / d));
+        vb = clamp({ w, x: pinch.at[0] - fx * w, y: pinch.at[1] - fy * w * aspect() });
+        apply();
         return;
       }
       if (pointers.size === 1 && start) {
@@ -177,7 +223,7 @@
         if (!moved && Math.hypot(dx, dy) < 5) return;
         moved = true;
         tip.hidden = true;
-        const k = start.vb.w / svg.getBoundingClientRect().width;
+        const k = start.vb.w / r.width;
         vb = clamp({ w: start.vb.w, x: start.vb.x - dx * k, y: start.vb.y - dy * k });
         apply();
       }
@@ -185,7 +231,8 @@
     const release = (e) => {
       pointers.delete(e.pointerId);
       if (pointers.size < 2) pinch = null;
-      if (pointers.size === 0) start = null;
+      if (pointers.size === 1) restartDrag();
+      if (pointers.size === 0) { start = null; endGesture(); }
     };
     svg.addEventListener("pointerup", (e) => {
       const wasDrag = moved;
@@ -202,7 +249,7 @@
       const t = e.pointerType === "mouse" && e.target.closest("[data-country]");
       if (!t) { tip.hidden = true; return; }
       const c = lookup(COUNTRIES, t.dataset.country);
-      const r = svg.getBoundingClientRect();
+      const r = stage.getBoundingClientRect();
       tip.textContent = c.name;
       tip.style.left = `${e.clientX - r.left}px`;
       tip.style.top = `${e.clientY - r.top}px`;
