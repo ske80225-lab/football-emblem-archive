@@ -101,7 +101,7 @@ img { display: block; max-width: 100%; }
   padding: 0 var(--grid-gap);
 }
 
-.club-grid > li { position: relative; }
+.club-grid > li { position: relative; container-type: inline-size; }
 .club-grid > li:hover,
 .club-grid > li:focus-within { z-index: 1; }
 
@@ -223,23 +223,26 @@ img { display: block; max-width: 100%; }
   transition: transform .3s ease;
 }
 .search-panel__close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+  /* パネルをスクロールしても右上に残す */
+  position: sticky;
+  top: 10px;
+  z-index: 2;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
+  margin: 10px 10px 0 auto;
   padding: 0;
   border: 0;
-  background: none;
+  border-radius: 50%;
+  background: var(--panel-bg);
 }
 
 .search-panel__body {
   display: flex;
   flex-direction: column;
   gap: 45px;
-  padding: 101px 54px 54px;
+  padding: 51px 54px 54px;
 }
 
 .search-row {
@@ -811,6 +814,23 @@ img { display: block; max-width: 100%; }
 }
 .print-row__delete:hover { border-color: #d7263d; color: #d7263d; }
 
+/* 一覧の列数をピンチで変えたとき（js/grid-cols.js）。画面幅ごとの既定より優先 */
+html body .club-grid.club-grid--cols { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+/* カードが小さいときは文字を小さく、さらに小さいとエンブレムだけにする（写真アプリのサムネイルのように） */
+/* （スマホ用の指定より後に勝つよう .club-grid を付けて詳細度を上げている） */
+@container (max-width: 200px) {
+  .club-grid .card__info { top: auto; bottom: 5%; left: 8%; right: 8%; }
+  .club-grid .card__meta { gap: 6px; }
+  .club-grid .card__flag { width: 18px; height: 11px; }
+  .club-grid .card__division { font-size: 10px; line-height: 14px; }
+  .club-grid .card__name { margin-top: 0; font-size: 10px; line-height: 14px; -webkit-line-clamp: 1; }
+  .club-grid .card__plus { width: 20px; height: 20px; }
+}
+@container (max-width: 120px) {
+  .club-grid .card__info, .club-grid .card__plus { display: none; }
+  .club-grid .card__emblem { top: 12%; bottom: 12%; left: 12%; right: 12%; height: auto; }
+}
+
 /* 印刷用の紙面：画面では非表示 */
 .print-sheet { display: none; }
 
@@ -849,7 +869,7 @@ img { display: block; max-width: 100%; }
   .card__division { font-size: 12px; line-height: 18px; }
   .card__name { margin-top: 2px; font-size: 12px; line-height: 18px; }
 
-  .search-panel__body { gap: 32px; padding: 72px 20px 40px; }
+  .search-panel__body { gap: 32px; padding: 22px 20px 40px; }
   .search-row { grid-template-columns: 1fr; gap: 12px; }
   .search-row__label { padding-top: 0; }
   .search-panel__footer { max-width: none; }

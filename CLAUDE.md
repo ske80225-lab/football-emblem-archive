@@ -20,6 +20,7 @@
 | `js/data/national.js` | 代表チーム（`window.CLUBS.push(...)`。`division: 0`＝National、`fifaRank`、`city` に協会名、`league` に所属連盟） |
 | `js/emblem.js` | `renderEmblem(club)`。画像が読めない／`emblem: null` のときは色と形からダミー SVG を生成。429 対策で1回だけ再読込 |
 | `js/app.js` | 一覧描画・絞り込み・カラーゲージ並び替え・検索パネル開閉・詳細モーダル・ハッシュルーティング |
+| `js/grid-cols.js` | 一覧の列数変更。スマホは一覧の上で2本指ピンチ、PC はトラックパッドのピンチ／Ctrl＋ホイール（写真アプリ風。広げると列が減る）。列数は localStorage `emblem.gridCols` に保存、上限はカード幅48px・16列 |
 | `js/country-map.js` | 検索パネルの世界地図。`CountryMap.mount(要素, { onToggle, isSelected })` → `{ sync() }` |
 | `js/data/worldmap.js` | 世界地図データ `WORLD_MAP`（国境の SVG パス・ラベル位置・地域ボタンの範囲）。`tools/build_worldmap.mjs` で生成 |
 | `js/print.js` | 印刷リスト（モーダル）と A4 印刷。`openPrintList(clubs)` で開く |
@@ -50,6 +51,8 @@
 ## UI 仕様（Figma 反映後）
 
 - 一覧：白カードのグリッド（背景 `#2c3437`）。カードは エンブレム／国旗＋`Div. 1`／クラブ名
+- 列数はピンチで自由に変えられる（ユーザー指示：iPhone 写真アプリのように）。カード幅200px以下は文字を小さく、120px以下はエンブレムのみ（`.club-grid > li` のコンテナクエリ）
+- 検索パネルの閉じるボタンは `position: sticky` でパネルをスクロールしても右上に固定（ユーザー指示）
 - カードクリック → 詳細モーダル（内容は以前のまま。カテゴリー表記は `Div. 1` / `Div. 2`）
 - 右上の search アイコン → 右からパネルが開く。幅1200px以上は一覧に重ねず、パネル幅の分だけ一覧を縮める（列数は幅に応じて変わる、カードも操作可、外側クリックでは閉じない）。1199px以下は一覧の上に重なる
   - Team Name：名前・都市・愛称の部分一致（ひらがな⇔カタカナ・全角半角・中黒を無視）
